@@ -1,0 +1,261 @@
+{
+  "purpose": "Research only; not for clinical use",
+  "data_source": "https://www.kaggle.com/datasets/rahulkumarcodefiles/epilepsy-dataset",
+  "dataset_version": 1,
+  "training_csv_sha256": "4087e7d9ccad544c49e1394743e331660cee283072a795f2d6a8ce7b7f527c80",
+  "provided_test_feature_overlap_rows": 4500,
+  "target": "Target/Epilepsy Type",
+  "features": [
+    {
+      "name": "Age",
+      "dtype": "int64"
+    },
+    {
+      "name": "Gender",
+      "dtype": "object"
+    },
+    {
+      "name": "Weight",
+      "dtype": "float64"
+    },
+    {
+      "name": "Height",
+      "dtype": "float64"
+    },
+    {
+      "name": "Seizure Frequency",
+      "dtype": "int64"
+    },
+    {
+      "name": "Seizure Duration",
+      "dtype": "int64"
+    },
+    {
+      "name": "Seizure Onset Type",
+      "dtype": "object"
+    },
+    {
+      "name": "Aura Before Seizure",
+      "dtype": "object"
+    },
+    {
+      "name": "Loss of Consciousness",
+      "dtype": "object"
+    },
+    {
+      "name": "Muscle Stiffness",
+      "dtype": "object"
+    },
+    {
+      "name": "Jerky Movements",
+      "dtype": "object"
+    },
+    {
+      "name": "Blank Stare Episodes",
+      "dtype": "object"
+    },
+    {
+      "name": "Eye Rolling",
+      "dtype": "object"
+    },
+    {
+      "name": "Postictal Confusion",
+      "dtype": "object"
+    },
+    {
+      "name": "Stress Before Episode",
+      "dtype": "object"
+    },
+    {
+      "name": "Lack of Sleep Before Episode",
+      "dtype": "object"
+    },
+    {
+      "name": "Flashing Lights Sensitivity",
+      "dtype": "object"
+    },
+    {
+      "name": "Loud Sound Sensitivity",
+      "dtype": "object"
+    },
+    {
+      "name": "Fever Triggered Seizure",
+      "dtype": "object"
+    },
+    {
+      "name": "Missed Medication",
+      "dtype": "object"
+    },
+    {
+      "name": "Family History of Epilepsy",
+      "dtype": "object"
+    },
+    {
+      "name": "Head Injury History",
+      "dtype": "object"
+    },
+    {
+      "name": "Brain Tumor",
+      "dtype": "object"
+    },
+    {
+      "name": "History of Stroke",
+      "dtype": "object"
+    },
+    {
+      "name": "Genetic Disorder",
+      "dtype": "object"
+    },
+    {
+      "name": "Developmental Delay (in Children)",
+      "dtype": "object"
+    },
+    {
+      "name": "Birth Complications",
+      "dtype": "object"
+    },
+    {
+      "name": "CNS Infection History",
+      "dtype": "object"
+    },
+    {
+      "name": "Medication Status",
+      "dtype": "object"
+    },
+    {
+      "name": "Alcohol or Drug Use",
+      "dtype": "object"
+    },
+    {
+      "name": "Drug Resistant Seizure History",
+      "dtype": "object"
+    },
+    {
+      "name": "MRI/CT Scan Result",
+      "dtype": "object"
+    },
+    {
+      "name": "Structural Brain Abnormality Detected",
+      "dtype": "object"
+    }
+  ],
+  "classes": [
+    "Focal Epilepsy",
+    "Generalized Epilepsy",
+    "No_Epilepsy",
+    "Structural Epilepsy",
+    "Unknown Epilepsy"
+  ],
+  "train_rows": 16000,
+  "holdout_rows": 4000,
+  "random_seed": 42,
+  "selection_metric": "Highest 3-fold stratified CV macro F1 with train/CV macro-F1 gap <= 0.05",
+  "holdout_note": "Exploratory: inspected during development; not an independent external test",
+  "selected_parameters": {
+    "classifier": "HistGradientBoostingClassifier(early_stopping=False, random_state=42)",
+    "classifier__class_weight": "balanced",
+    "classifier__l2_regularization": "5.0",
+    "classifier__max_iter": "80",
+    "classifier__max_leaf_nodes": "15",
+    "classifier__min_samples_leaf": "50"
+  },
+  "cv_train_macro_f1": 0.9059909326883272,
+  "cv_macro_f1": 0.8690345624777399,
+  "cv_macro_f1_std": 0.006722598608795553,
+  "holdout_classification_report": {
+    "Focal Epilepsy": {
+      "precision": 0.9751609935602575,
+      "recall": 0.8617886178861789,
+      "f1-score": 0.9149762624082866,
+      "support": 1230.0
+    },
+    "Generalized Epilepsy": {
+      "precision": 0.8466796875,
+      "recall": 0.864406779661017,
+      "f1-score": 0.8554514060187469,
+      "support": 1003.0
+    },
+    "No_Epilepsy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1198.0
+    },
+    "Structural Epilepsy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 406.0
+    },
+    "Unknown Epilepsy": {
+      "precision": 0.45263157894736844,
+      "recall": 0.7914110429447853,
+      "f1-score": 0.5758928571428571,
+      "support": 163.0
+    },
+    "accuracy": 0.915,
+    "macro avg": {
+      "precision": 0.8548944520015251,
+      "recall": 0.9035212880983963,
+      "f1-score": 0.869264105113978,
+      "support": 4000.0
+    },
+    "weighted avg": {
+      "precision": 0.9316116740025094,
+      "recall": 0.915,
+      "f1-score": 0.9203272746783203,
+      "support": 4000.0
+    }
+  },
+  "holdout_confusion_matrix_labels": [
+    "Focal Epilepsy",
+    "Generalized Epilepsy",
+    "No_Epilepsy",
+    "Structural Epilepsy",
+    "Unknown Epilepsy"
+  ],
+  "holdout_confusion_matrix": [
+    [
+      1060,
+      127,
+      0,
+      0,
+      43
+    ],
+    [
+      23,
+      867,
+      0,
+      0,
+      113
+    ],
+    [
+      0,
+      0,
+      1198,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      406,
+      0
+    ],
+    [
+      4,
+      30,
+      0,
+      0,
+      129
+    ]
+  ],
+  "versions": {
+    "python": "3.13.17",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.5.2"
+  }
+}
