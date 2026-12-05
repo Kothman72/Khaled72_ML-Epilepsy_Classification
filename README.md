@@ -72,6 +72,13 @@ repository. Expected files in `data\`:
 * `For_Training_EEG_Free_FEATURE_Epilepsy_Dataset.csv.csv`
 * `For_Testing_EEG_FREE_FEATURE_Epilepsy_Dataset.csv.csv`
 
+## Deploy on Streamlit Community Cloud
+
+Use the default **Python 3.12** (3.11-3.13 also work) in the app's
+"Advanced settings" and set the main file to `app.py`. Streamlit 1.68 needs
+Python 3.11 or newer, so a 3.10 app fails with "Error running app". The Python
+version can only be changed by deleting the app and deploying it again.
+
 ## Using the saved pipeline in Python
 
 ```python
