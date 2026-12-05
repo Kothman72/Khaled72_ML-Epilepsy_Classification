@@ -48,7 +48,7 @@ Requires Python 3.13. Run these from the project folder.
 ```powershell
 # 1. Create one virtual environment and install the pinned packages
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirments.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 
 # 2. Download the dataset (CC0) into data\
 New-Item -ItemType Directory data -Force | Out-Null
@@ -60,8 +60,9 @@ Expand-Archive data\epilepsy.zip -DestinationPath data -Force
 ```
 
 To retrain, open the notebook in VS Code, select the `.venv` kernel, and run all
-cells. Retraining overwrites the files in `model\`. The requirements file is
-named `requirments.txt` (sic).
+cells. Retraining overwrites the files in `model\`. `requirements.txt` holds the
+packages the app needs (also used by Streamlit Community Cloud);
+`requirements-dev.txt` adds the notebook tools.
 
 The dataset is
 [Epilepsy Dataset, version 1](https://www.kaggle.com/datasets/rahulkumarcodefiles/epilepsy-dataset)
@@ -98,7 +99,8 @@ versions.
 |-- khaled72-ml-epilepsy-classification.ipynb   Training notebook
 |-- model/                                      epilepsy_pipeline.joblib, metadata.json
 |-- docs/PROJECT_GUIDE.md                       Educational walkthrough
-|-- requirments.txt                             Pinned dependencies
+|-- requirements.txt                            App dependencies (pinned)
+|-- requirements-dev.txt                        Adds notebook tools
 `-- data/                                       Downloaded CSVs (git-ignored)
 ```
 

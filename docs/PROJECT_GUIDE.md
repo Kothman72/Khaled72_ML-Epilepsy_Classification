@@ -157,7 +157,7 @@ confidence and class probabilities.
 Practical deployment notes:
 
 * A saved model is tied to library versions; keep the pins in
-  `requirments.txt`.
+  `requirements.txt`.
 * Only load joblib files you trust: they can run code when loaded.
 * Model "confidence" is a score from the model, not a calibrated clinical risk.
 
